@@ -1,9 +1,9 @@
-@if (cours) {
+@if (cours();as c) {
   <aside class="detail-cours">
-    <h2>{{ cours.titre }}</h2>
-    <p>Catégorie : {{ cours.categorie }}</p>
-    <p>Durée : {{ cours.duree }}</p>
-    <p>Places disponibles : {{ cours.places }}</p>
+    <h2>{{ c.titre }}</h2>
+    <p>Catégorie : {{ c.categorie }}</p>
+    <p>Durée : {{ c.duree }}</p>
+    <p>Places disponibles : {{ c.places }}</p>
   </aside>
 } @else {
   <aside class="detail-cours detail-cours--vide">

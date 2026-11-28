@@ -1,43 +1,36 @@
-import { Component, inject, Output, EventEmitter,OnInit,signal } from '@angular/core';
+import { Component,computed, inject,output,signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FiltreCoursPipe } from '../../pipes/filtre-cours-pipe';
-import { TriCoursPipe } from '../../pipes/tri-cours-pipe';
-import { UpperCasePipe } from '@angular/common';
-import { PlacesRestantesPipe } from '../../pipes/places-restantes-pipe';
-import { TronquerPipe } from '../../pipes/tronquer-pipe';
 import { Cours } from '../../modeles/cours';
 import { RouterLink } from '@angular/router';
 import { Catalogue } from '../../services/catalogue';   
 @Component({
   selector: 'app-liste-cours',
-  imports: [FormsModule, RouterLink, FiltreCoursPipe, TriCoursPipe, UpperCasePipe, PlacesRestantesPipe, TronquerPipe],
+  imports: [FormsModule, RouterLink],
   templateUrl: './liste-cours.html',
   styleUrl: './liste-cours.css'
 })
 export class ListeCours{
-  private catalogue = inject(Catalogue); 
-  recherche = '';
-  tri: 'asc' | 'desc' = 'asc';
-  @Output() coursSelectionne = new EventEmitter<Cours>();
-  coursActif: Cours | null = null;
-  cours = signal<Cours[]>([]); 
-  chargement = signal(true); 
-  erreur = signal(''); 
+  catalogue = inject(Catalogue); 
+   recherche = signal(''); 
+  categorie = signal('');                  // chaîne vide = toutes 
+  tri = signal<'asc' | 'desc'>('asc'); 
+  
+  coursAffiches = computed(() => { 
+    console.log('Recalcul de la liste'); 
+    const q = this.recherche().trim().toLowerCase(); 
+    const cat = this.categorie(); 
+    const liste = this.catalogue 
+      .cours() 
+      .filter((c) => c.titre.toLowerCase().includes(q)) 
+      .filter((c) => !cat || c.categorie === cat) 
+      .sort((a, b) => a.titre.localeCompare(b.titre)); 
+    return this.tri() === 'desc' ? liste.reverse() : liste; 
+});
+  coursSelectionne = output<Cours>();
+  coursActif = signal<Cours | null>(null);
 
-   ngOnInit() { 
-    this.catalogue.lister().subscribe({ 
-      next: (liste: Cours[]) => { 
-        this.cours.set(liste); 
-        this.chargement.set(false); 
-      }, 
-      error: () => { 
-        this.erreur.set("Impossible de charger les cours. L'API est-elle démarrée ?"); 
-        this.chargement.set(false); 
-      }, 
-    }); 
-  } 
   selectionner(c: Cours) {
-    this.coursActif = c;
+    this.coursActif.set(c);
     this.coursSelectionne.emit(c);
   }
 }

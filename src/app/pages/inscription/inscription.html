@@ -1,4 +1,6 @@
-@if (cours(); as c) {
+@if (catalogue.chargement()) { 
+  <p class="info">Chargement du cours...</p> 
+} @else if (cours(); as c) { 
   <h1>Inscription : {{ c.titre }}</h1>
 
   @if (confirmation()) {
@@ -10,7 +12,7 @@
   } @else { @if (erreur()) { 
       <p class="alerte-erreur">{{ erreur() }}</p> 
     } 
-  <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate> 
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
     <div class="champ"> 
       <label for="nom">Nom complet</label> 
       <input id="nom" formControlName="nom"> 
@@ -76,9 +78,7 @@
         <p class="erreur">Vous devez accepter les conditions.</p>}
 }
 }
-@else if (erreur()) { 
-  <p class="alerte-erreur">{{ erreur() }}</p> 
-} @else { 
-  <p class="info">Chargement du cours...</p> 
-} 
+@else {
+  <p class="alerte-erreur">Ce cours est introuvable.</p>
+}
 <a routerLink="/cours">← Retour au catalogue</a> 

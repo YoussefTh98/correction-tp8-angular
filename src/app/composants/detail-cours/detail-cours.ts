@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Cours } from '../../modeles/cours';
 
 @Component({
@@ -8,5 +8,5 @@ import { Cours } from '../../modeles/cours';
   styleUrl: './detail-cours.css',
 })
 export class DetailCours {
-  @Input() cours: Cours | null = null;
+  cours = input<Cours | null>(null);    // remplace @Input() cours  
 }

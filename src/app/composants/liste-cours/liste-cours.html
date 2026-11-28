@@ -1,41 +1,34 @@
-<div class="controles">
-  <input [(ngModel)]="recherche" placeholder="Rechercher un cours..."> 
-  <select [(ngModel)]="tri"> 
-    <option value="asc">Titre A → Z</option> 
-    <option value="desc">Titre Z → A</option> 
-  </select> 
-</div>
-@if (chargement()) {
+@if (catalogue.chargement()) {
   <p class="info">Chargement des cours...</p>
-} @else if (erreur()) {
-  <p class="alerte-erreur">{{ erreur() }}</p>
-} @else { 
-<section class="liste-cours"> 
-  @for (c of cours() | filtreCours:recherche | triCours:tri; track c.id) { 
-    <article class="carte-cours" [class.actif]="c === coursActif" 
-(click)="selectionner(c)"> 
-      <h2>{{ c.titre  | tronquer:20 }}</h2> 
-        @switch (c.categorie) {
-        @case ('Front-end') {
-          <span class="badge badge--frontend">{{ c.categorie | uppercase }}</span>
-        }
-        @case ('Back-end') {
-          <span class="badge badge--backend">{{ c.categorie | uppercase }}</span>
-        }
-        @case ('Langage') {
-          <span class="badge badge--langage">{{ c.categorie | uppercase }}</span>
-        }
-        @default {
-          <span class="badge badge--autre">{{ c.categorie | uppercase }}</span>
-        }
+} @else if (catalogue.erreur()) {
+  <p class="alerte-erreur">{{ catalogue.erreur() }}</p>
+  <button (click)="catalogue.charger()">Réessayer</button>
+} @else {
+  <div class="controles">
+    <input [(ngModel)]="recherche" placeholder="Rechercher un cours...">
+    <select [(ngModel)]="categorie">
+      <option value="">Toutes les catégories</option>
+      @for (cat of catalogue.categories(); track cat) {
+        <option [value]="cat">{{ cat }}</option>
       }
-      <p>Durée : {{ c.duree }}</p> 
-      <p>{{ c.places | placesRestantes:10}}</p> 
-      <p>{{ c.titre}}</p>
-              <a [routerLink]="['/cours', c.id]">Voir le détail</a>
-    </article> 
-  } @empty { 
-    <p class="liste-vide">Aucun cours ne correspond à la recherche.</p> 
-  } 
-</section> 
+    </select>
+    <select [(ngModel)]="tri">
+      <option value="asc">Titre A → Z</option>
+      <option value="desc">Titre Z → A</option>
+    </select>
+  </div>
+
+  <p class="info">{{ coursAffiches().length }} cours affichés sur {{ catalogue.cours().length }}</p>
+
+  <section class="liste-cours">
+    @for (c of coursAffiches(); track c.id) {
+      <article class="carte-cours" (click)="selectionner(c)">
+        <h3>{{ c.titre }}</h3>
+        <p>{{ c.categorie }}</p>
+        <a [routerLink]="['/cours', c.id]">Voir le détail</a>
+      </article>
+    } @empty {
+      <p>Aucun cours ne correspond à la recherche.</p>
+    }
+  </section>
 }

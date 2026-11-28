@@ -1,13 +1,40 @@
-import { Injectable, signal } from '@angular/core'; 
+import { Injectable, effect, signal } from '@angular/core'; 
+  
+const CLE = 'session-catalogue'; 
   
 @Injectable({ providedIn: 'root' }) 
 export class Session { 
   connecte = signal(false); 
-  nom = signal(''); // Signal pour stocker le nom de l'utilisateur connecté
-  connecter(nom: string) { 
-    this.nom.set(nom); // Met à jour le signal pour stocker le nom de l'utilisateur connecté
-    this.connecte.set(true); // Met à jour le signal pour indiquer que l'utilisateur est connecté
+  nom = signal(''); 
+  
+  constructor() { 
+    this.restaurer(); 
+  
+    // Sauvegarde automatique à chaque changement de la session 
+    effect(() => { 
+      const etat = { connecte: this.connecte(), nom: this.nom() }; 
+      try { 
+        localStorage.setItem(CLE, JSON.stringify(etat)); 
+      } catch { /* stockage indisponible : on ignore */ } 
+    }); 
   } 
+  
+  private restaurer() { 
+    try { 
+      const brut = localStorage.getItem(CLE); 
+      if (brut) { 
+        const etat = JSON.parse(brut); 
+        this.nom.set(etat.nom ?? ''); 
+        this.connecte.set(!!etat.connecte); 
+      } 
+    } catch { /* données illisibles : on ignore */ } 
+  } 
+  
+  connecter(nom: string) { 
+    this.nom.set(nom); 
+    this.connecte.set(true); 
+  } 
+  
   deconnecter() { 
     this.nom.set(''); 
     this.connecte.set(false); 

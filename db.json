@@ -41,19 +41,10 @@
       "coursId": 1,
       "nom": "youssef thaalbi",
       "email": "youssef@gmail.com",
-      "niveau": "intermediaire",
-      "date": "2026-11-28T10:03:11.200Z",
+      "niveau": "debutant",
+      "date": "2026-11-28T18:11:44.230Z",
       "utilisateur": "youssef",
       "id": 1
-    },
-    {
-      "coursId": 4,
-      "nom": "youssef thaalbi",
-      "email": "youssef@gmail.com",
-      "niveau": "debutant",
-      "date": "2026-11-28T10:37:09.871Z",
-      "utilisateur": "youssef",
-      "id": 2
     }
   ]
 }

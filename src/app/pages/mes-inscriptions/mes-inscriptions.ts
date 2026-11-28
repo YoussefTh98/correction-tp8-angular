@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core'; 
+import { Component, computed, inject, signal } from '@angular/core'; 
 import { DatePipe } from '@angular/common'; 
 import { RouterLink } from '@angular/router'; 
 import { Cours } from '../../modeles/cours'; 
@@ -11,7 +11,7 @@ import { Inscriptions } from '../../services/inscriptions';
   imports: [DatePipe, RouterLink],
   templateUrl: './mes-inscriptions.html',
 })
-export class MesInscriptions implements OnInit { 
+export class MesInscriptions  { 
   session = inject(Session); 
   private catalogue = inject(Catalogue); 
   inscriptions = inject(Inscriptions); 
@@ -24,12 +24,15 @@ export class MesInscriptions implements OnInit {
     { valeur: 'avance', libelle: 'Avancé' }, 
   ]; 
   
-  ngOnInit() { 
-    this.catalogue.lister().subscribe({ 
-      next: (l) => this.cours.set(l), 
-      error: () => this.erreur.set('Impossible de charger les cours.'), 
-    }); 
-  } 
+ details = computed(() => 
+    this.inscriptions.liste().map((i) => ({ ...i, cours: 
+this.catalogue.trouver(i.coursId) })) 
+  ); 
+  
+  totalHeures = computed(() => 
+    this.details().reduce((somme, d) => somme + (parseInt(d.cours?.duree ?? '0', 10) 
+|| 0), 0) 
+  ); 
   
   titre(coursId: number): string { 
     return this.cours().find((c) => c.id === coursId)?.titre ?? 'Cours inconnu'; 
