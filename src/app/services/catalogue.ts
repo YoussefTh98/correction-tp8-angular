@@ -1,11 +1,17 @@
-import { Injectable } from '@angular/core'; 
-import { COURS, Cours } from '../donnees/cours'; 
-@Injectable({ providedIn: 'root' }) // Déclaration de la classe Catalogue comme service injectable
+import { HttpClient } from '@angular/common/http'; 
+import { Injectable, inject } from '@angular/core'; 
+import { Observable } from 'rxjs'; 
+import { Cours } from '../modeles/cours'; 
+  
+@Injectable({ providedIn: 'root' }) 
 export class Catalogue { 
-  lister(): Cours[] { 
-    return COURS; 
-  }
-  trouver(id: number): Cours | undefined { 
-    return COURS.find(c => c.id === id); 
+  private http = inject(HttpClient); 
+  
+  lister(): Observable<Cours[]> { 
+    return this.http.get<Cours[]>('/cours'); 
+  } 
+  
+  trouver(id: number): Observable<Cours> { 
+    return this.http.get<Cours>(`/cours/${id}`); 
   } 
 } 

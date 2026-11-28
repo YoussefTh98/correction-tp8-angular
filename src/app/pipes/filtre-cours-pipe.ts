@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core'; 
-import { Cours } from '../donnees/cours'; 
+import { Cours } from '../modeles/cours'; 
 @Pipe({ name: 'filtreCours' }) 
 export class FiltreCoursPipe implements PipeTransform { // implémente l'interface PipeTransform pour créer un pipe de filtrage de cours
 transform(cours: Cours[], recherche: string): Cours[] { // filtre les cours en fonction de la recherche

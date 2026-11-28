@@ -1,3 +1,6 @@
 <h1>Connexion</h1> 
 <input [(ngModel)]="nom" placeholder="Votre nom"> 
 <button (click)="seConnecter()" [disabled]="!nom">Se connecter</button>
+@if (erreur()) { 
+  <p class="alerte-erreur">{{ erreur() }}</p>
+}

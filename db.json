@@ -1,0 +1,59 @@
+{
+  "cours": [
+    {
+      "id": 1,
+      "titre": "Angular 22",
+      "categorie": "Front-end",
+      "duree": "24h",
+      "places": 12
+    },
+    {
+      "id": 2,
+      "titre": "TypeScript",
+      "categorie": "Langage",
+      "duree": "16h",
+      "places": 8
+    },
+    {
+      "id": 3,
+      "titre": "Node.js",
+      "categorie": "Back-end",
+      "duree": "20h",
+      "places": 15
+    },
+    {
+      "id": 4,
+      "titre": "Bases de données SQL",
+      "categorie": "Back-end",
+      "duree": "18h",
+      "places": 10
+    },
+    {
+      "id": 5,
+      "titre": "HTML et CSS",
+      "categorie": "Front-end",
+      "duree": "12h",
+      "places": 20
+    }
+  ],
+  "inscriptions": [
+    {
+      "coursId": 1,
+      "nom": "youssef thaalbi",
+      "email": "youssef@gmail.com",
+      "niveau": "intermediaire",
+      "date": "2026-11-28T10:03:11.200Z",
+      "utilisateur": "youssef",
+      "id": 1
+    },
+    {
+      "coursId": 4,
+      "nom": "youssef thaalbi",
+      "email": "youssef@gmail.com",
+      "niveau": "debutant",
+      "date": "2026-11-28T10:37:09.871Z",
+      "utilisateur": "youssef",
+      "id": 2
+    }
+  ]
+}

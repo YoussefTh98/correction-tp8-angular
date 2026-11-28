@@ -15,8 +15,9 @@ export class App {
   session = inject(Session);
   private router = inject(Router);
   inscriptions = inject(Inscriptions); 
-  deconnecter() {
-    this.session.deconnecter();
-    this.router.navigateByUrl('/');
-  }
+  deconnecter() { 
+  this.session.deconnecter(); 
+  this.inscriptions.vider(); 
+  this.router.navigateByUrl('/'); 
+} 
 }

@@ -1,6 +1,7 @@
-import { Component, Input ,inject } from '@angular/core'; 
+import { HttpErrorResponse } from '@angular/common/http'; 
+import { Component, Input ,inject,OnInit ,signal } from '@angular/core'; 
 import { RouterLink } from '@angular/router'; 
-import {  Cours } from '../../donnees/cours'; 
+import {  Cours } from '../../modeles/cours'; 
 import { DetailCours } from '../../composants/detail-cours/detail-cours'; 
 import { Catalogue } from '../../services/catalogue';
   
@@ -10,12 +11,27 @@ import { Catalogue } from '../../services/catalogue';
   templateUrl: './page-detail.html', 
   styleUrl: './page-detail.css', 
 }) 
-export class PageDetail {
+export class PageDetail implements OnInit {
   // Rempli automatiquement avec le :id de l'URL (c'est une chaîne de caractères)
   @Input() id = '';
   private catalogue = inject(Catalogue);
 
-  get cours(): Cours | undefined {
-    return this.catalogue.trouver(Number(this.id)); // Récupère le cours correspondant à l'id reçu en entrée
-  }
+  cours = signal<Cours | null>(null); 
+  chargement = signal(true); 
+  erreur = signal(''); 
+  
+   ngOnInit() { 
+    this.catalogue.trouver(Number(this.id)).subscribe({ 
+      next: (c) => { 
+        this.cours.set(c); 
+        this.chargement.set(false); 
+      }, 
+      error: (e: HttpErrorResponse) => { 
+        this.erreur.set(e.status === 404 
+          ? "Ce cours n'existe pas." 
+          : "Impossible de joindre l'API."); 
+        this.chargement.set(false); 
+      }, 
+    }); 
+  } 
 }

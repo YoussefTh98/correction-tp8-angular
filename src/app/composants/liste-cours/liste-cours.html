@@ -4,10 +4,14 @@
     <option value="asc">Titre A → Z</option> 
     <option value="desc">Titre Z → A</option> 
   </select> 
-</div> 
+</div>
+@if (chargement()) {
+  <p class="info">Chargement des cours...</p>
+} @else if (erreur()) {
+  <p class="alerte-erreur">{{ erreur() }}</p>
+} @else { 
 <section class="liste-cours"> 
-  @for (c of cours | filtreCours:recherche | triCours:tri; track c.titre) { 
-    <a [routerLink]="['/cours', c.id]">Voir le détail</a> 
+  @for (c of cours() | filtreCours:recherche | triCours:tri; track c.id) { 
     <article class="carte-cours" [class.actif]="c === coursActif" 
 (click)="selectionner(c)"> 
       <h2>{{ c.titre  | tronquer:20 }}</h2> 
@@ -28,8 +32,10 @@
       <p>Durée : {{ c.duree }}</p> 
       <p>{{ c.places | placesRestantes:10}}</p> 
       <p>{{ c.titre}}</p>
+              <a [routerLink]="['/cours', c.id]">Voir le détail</a>
     </article> 
   } @empty { 
     <p class="liste-vide">Aucun cours ne correspond à la recherche.</p> 
   } 
 </section> 
+}
